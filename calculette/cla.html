@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculatrice iPhone</title>
+  <link rel="stylesheet" href="cla.css" />
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="calculator">
+
+      <!-- Écran -->
+      <div class="display">
+        <div class="expression" id="expression"></div>
+        <div class="result" id="result">0</div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="buttons">
+        <!-- Rangée 1 -->
+        <button class="btn func" data-action="clear" id="clearBtn">AC</button>
+        <button class="btn func" data-action="sign">+/-</button>
+        <button class="btn func" data-action="percent">%</button>
+        <button class="btn op" data-action="operator" data-value="÷">÷</button>
+
+        <!-- Rangée 2 -->
+        <button class="btn num" data-action="digit" data-value="7">7</button>
+        <button class="btn num" data-action="digit" data-value="8">8</button>
+        <button class="btn num" data-action="digit" data-value="9">9</button>
+        <button class="btn op" data-action="operator" data-value="×">×</button>
+
+        <!-- Rangée 3 -->
+        <button class="btn num" data-action="digit" data-value="4">4</button>
+        <button class="btn num" data-action="digit" data-value="5">5</button>
+        <button class="btn num" data-action="digit" data-value="6">6</button>
+        <button class="btn op" data-action="operator" data-value="−">−</button>
+
+        <!-- Rangée 4 -->
+        <button class="btn num" data-action="digit" data-value="1">1</button>
+        <button class="btn num" data-action="digit" data-value="2">2</button>
+        <button class="btn num" data-action="digit" data-value="3">3</button>
+        <button class="btn op" data-action="operator" data-value="+">+</button>
+
+        <!-- Rangée 5 -->
+        <button class="btn num wide" data-action="digit" data-value="0">0</button>
+        <button class="btn num" data-action="decimal">.</button>
+        <button class="btn op" data-action="equals">=</button>
+      </div>
+
+    </div>
+  </div>
+  <script src="cla.js"></script>
+</body>
+</html>

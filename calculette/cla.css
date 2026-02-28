@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 30% 20%, #1a1a2e 0%, #0d0d0d 60%, #000 100%);
+  font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+}
+
+/* ── Cadre iPhone ── */
+.phone-frame {
+  background: #1c1c1e;
+  border-radius: 54px;
+  padding: 16px;
+  box-shadow:
+    0 0 0 1px #3a3a3c,
+    0 40px 80px rgba(0,0,0,0.8),
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    inset 0 -1px 0 rgba(0,0,0,0.5);
+  width: 340px;
+}
+
+.calculator {
+  background: #000;
+  border-radius: 44px;
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+
+/* ── Écran ── */
+.display {
+  padding: 24px 24px 12px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.expression {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 300;
+  letter-spacing: -0.3px;
+  min-height: 26px;
+  text-align: right;
+  word-break: break-all;
+  transition: opacity 0.15s ease;
+}
+
+.result {
+  font-size: 72px;
+  color: #fff;
+  font-weight: 300;
+  letter-spacing: -3px;
+  line-height: 1;
+  text-align: right;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: font-size 0.1s ease;
+}
+
+.result.small   { font-size: 52px; letter-spacing: -2px; }
+.result.smaller { font-size: 40px; letter-spacing: -1.5px; }
+
+/* ── Grille de boutons ── */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 0 16px;
+}
+
+/* ── Bouton de base ── */
+.btn {
+  height: 72px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 30px;
+  font-weight: 400;
+  font-family: inherit;
+  letter-spacing: -0.5px;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  transition: filter 0.08s ease, transform 0.06s ease;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.08s ease;
+}
+
+.btn:active::after {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.btn:active {
+  transform: scale(0.94);
+}
+
+/* ── Couleurs ── */
+.btn.func {
+  background: #a5a5a5;
+  color: #000;
+}
+
+.btn.num {
+  background: #333333;
+  color: #fff;
+}
+
+.btn.op {
+  background: #ff9f0a;
+  color: #fff;
+}
+
+/* ── Bouton 0 large ── */
+.btn.wide {
+  grid-column: span 2;
+  border-radius: 36px;
+  text-align: left;
+  padding-left: 26px;
+  font-size: 30px;
+}
+
+/* ── Opérateur actif (après sélection) ── */
+.btn.op.active {
+  background: #fff;
+  color: #ff9f0a;
+}
+
+/* ── Hover sur desktop ── */
+@media (hover: hover) {
+  .btn.func:hover  { filter: brightness(1.15); }
+  .btn.num:hover   { filter: brightness(1.4);  }
+  .btn.op:hover    { filter: brightness(1.2);  }
+}
